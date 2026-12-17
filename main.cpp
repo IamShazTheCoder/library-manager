@@ -119,6 +119,45 @@ void searchBook() {
     cout << "\nBook not found!\n";
 }
 
+
+// Issue a book using its ID
+void issueBook() {
+    if (bookCount == 0) {
+        cout << "\nLibrary is empty!\n";
+        return;
+    }
+
+    int searchId;
+
+    cout << "\nEnter Book ID to issue: ";
+
+    if (!(cin >> searchId)) {
+        cout << "Invalid ID!\n";
+        cin.clear();
+        cin.ignore(numeric_limits<streamsize>::max(), '\n');
+        return;
+    }
+
+    for (int i = 0; i < bookCount; i++) {
+
+        if (books[i].id == searchId) {
+
+            if (books[i].available == false) {
+                cout << "\nThis book is already issued!\n";
+                return;
+            }
+
+            books[i].available = false;
+
+            cout << "\nBook issued successfully!\n";
+            return;
+        }
+    }
+
+    cout << "\nBook not found!\n";
+}
+
+
 // Main function
 int main() {
     int choice;
