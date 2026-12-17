@@ -1,0 +1,119 @@
+
+#include <iostream>
+#include <string>
+#include <limits>
+using namespace std;
+
+const int MAX_BOOKS = 100;
+
+// Book data structure
+struct Book {
+    int id;
+    string title;
+    string author;
+    bool available;
+};
+
+// Global storage
+Book books[MAX_BOOKS];
+int bookCount = 0;
+
+// Add a new book
+void addBook() {
+    if (bookCount >= MAX_BOOKS) {
+        cout << "\nLibrary storage is full!\n";
+        return;
+    }
+
+    int id;
+
+    cout << "\nEnter Book ID: ";
+    if (!(cin >> id)) {
+        cout << "Invalid ID!\n";
+        cin.clear();
+        cin.ignore(numeric_limits<streamsize>::max(), '\n');
+        return;
+    }
+
+    // Check for duplicate IDs
+    for (int i = 0; i < bookCount; i++) {
+        if (books[i].id == id) {
+            cout << "Book ID already exists!\n";
+            return;
+        }
+    }
+
+    cin.ignore(numeric_limits<streamsize>::max(), '\n');
+
+    books[bookCount].id = id;
+
+    cout << "Enter Book Title: ";
+    getline(cin, books[bookCount].title);
+
+    cout << "Enter Author Name: ";
+    getline(cin, books[bookCount].author);
+
+    books[bookCount].available = true;
+
+    bookCount++;
+
+    cout << "\nBook added successfully!\n";
+}
+
+// Display all books
+void displayBooks() {
+    if (bookCount == 0) {
+        cout << "\nNo books available in the library.\n";
+        return;
+    }
+
+    cout << "\n========== LIBRARY BOOKS ==========\n";
+
+    for (int i = 0; i < bookCount; i++) {
+        cout << "\nBook ID: " << books[i].id;
+        cout << "\nTitle: " << books[i].title;
+        cout << "\nAuthor: " << books[i].author;
+        cout << "\nAvailability: "
+             << (books[i].available ? "Available" : "Issued");
+        cout << "\n----------------------------------\n";
+    }
+}
+
+// Main function
+int main() {
+    int choice;
+
+    while (true) {
+        cout << "\n========== LIBRARY MANAGER ==========\n";
+        cout << "1. Add Book\n";
+        cout << "2. Display All Books\n";
+        cout << "0. Exit\n";
+        cout << "Enter your choice: ";
+
+        if (!(cin >> choice)) {
+            cout << "Invalid input! Enter a number.\n";
+            cin.clear();
+            cin.ignore(numeric_limits<streamsize>::max(), '\n');
+            continue;
+        }
+
+        switch (choice) {
+            case 1:
+                addBook();
+                break;
+
+            case 2:
+                displayBooks();
+                break;
+
+            case 0:
+                cout << "\nExiting Library Manager...\n";
+                return 0;
+
+            default:
+                cout << "\nInvalid choice! Try again.\n";
+        }
+    }
+
+    return 0;
+}
