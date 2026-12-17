@@ -79,6 +79,46 @@ void displayBooks() {
     }
 }
 
+
+// Search for a book using its ID
+void searchBook() {
+    if (bookCount == 0) {
+        cout << "\nLibrary is empty!\n";
+        return;
+    }
+
+    int searchId;
+
+    cout << "\nEnter Book ID to search: ";
+
+    if (!(cin >> searchId)) {
+        cout << "Invalid ID!\n";
+        cin.clear();
+        cin.ignore(numeric_limits<streamsize>::max(), '\n');
+        return;
+    }
+
+    // Search through the books array
+    for (int i = 0; i < bookCount; i++) {
+
+        if (books[i].id == searchId) {
+
+            cout << "\n========== BOOK FOUND ==========\n";
+            cout << "Book ID: " << books[i].id << endl;
+            cout << "Title: " << books[i].title << endl;
+            cout << "Author: " << books[i].author << endl;
+
+            cout << "Availability: "
+                 << (books[i].available ? "Available" : "Issued")
+                 << endl;
+
+            return;
+        }
+    }
+
+    cout << "\nBook not found!\n";
+}
+
 // Main function
 int main() {
     int choice;
